@@ -30,7 +30,7 @@ const App = () => {
       return;
     }
     setUserName(inputName);
-    socket.current.emit("joinRoom",inputName)
+    socket.current.emit("joinRoom", inputName)
     setShowNamePopup(false);
   }
 
@@ -47,26 +47,26 @@ const App = () => {
     setMessages([...messages, msg]);
 
     // emit
-    socket.current.emit('chatMessage',msg);
+    socket.current.emit('chatMessage', msg);
 
     setLiveText("");
   }
 
-  useEffect(()=>{
+  useEffect(() => {
     socket.current = connectWS();
 
-    socket.current.on("connect", (userName)=>{
-      socket.current.on('roomNotice',(userName)=>{
+    socket.current.on("connect", (userName) => {
+      socket.current.on('roomNotice', (userName) => {
         console.log(`${userName} has joined the room!`);
       })
 
-      socket.current.on("chatMessage",(msg)=>{
+      socket.current.on("chatMessage", (msg) => {
         // push to existing message list...
-        console.log('msg',msg);
-        setMessages((prev)=> [...prev,msg])
+        console.log('msg', msg);
+        setMessages((prev) => [...prev, msg])
       })
     })
-  },[])
+  }, [])
 
   return (
     <div className='h-screen w-full bg-[#F4F4F4] flex items-center justify-center font-inter border-t-4 border-green-500'>
@@ -82,7 +82,7 @@ const App = () => {
           <button onClick={namePopupHandler} className='px-4 py-2 bg-green-500 active:bg-green-600 text-white font-bold rounded-4xl'>Let's Start!</button>
         </div>}
 
-      {!showNamePopup && <div className='h-[95%] w-[40%] border border-gray-200 rounded-lg shadow-lg'>
+      {!showNamePopup && <div className=' h-screen w-full sm:h-[95%] sm:w-[95%] md:w-[80%] lg:w-[60%] xl:w-[40%] border border-gray-200 rounded-none sm:rounded-lg shadow-lg overflow-hidden'>
         {/* Profile Area */}
         <div className='h-[10%] w-full bg-white flex justify-between px-4 items-center'>
           <div className='flex flex-1 gap-3 items-center'>
@@ -92,7 +92,7 @@ const App = () => {
               <p className='text-xs font-medium'>Someone is typing...</p>
             </div>
           </div>
-          <p className='text-sm'>Signed in as <span className='font-bold'>{userName}</span></p>
+          <p className='text-sm'>Signed in as <span className='font-bold'>{userName.trim().split(' ')[0]}</span></p>
         </div>
         {/* Chat Area */}
         <div className='h-[80%] w-full flex-1 overflow-y-auto p-4 space-y-3 flex flex-col bg-[url("/chatbg.png")]'>

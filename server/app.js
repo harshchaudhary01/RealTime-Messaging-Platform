@@ -1,19 +1,20 @@
 import {createServer} from "node:http"
 import express from "express";
 import { Server } from "socket.io";
+import 'dotenv/config';
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 const app = express();
 const server = createServer(app);
 
 const io = new Server(server,{
     cors:{
-        origin: "http://localhost:5173"
+        origin: process.env.FRONTEND_URL || "http://localhost:5173"
     }
 });
 
-const ROOM = "group";
+const ROOM = process.env.ROOM_NAME;
 
 io.on("connection",(socket)=>{
     console.log("A User Connected",socket.id);
